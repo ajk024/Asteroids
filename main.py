@@ -9,6 +9,9 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    clock = pygame.time.Clock()
+    dt: float = 0.0
+
     while True:
         log_state()
         for event in pygame.event.get(): #event queue loop
@@ -17,6 +20,8 @@ def main():
 
         screen.fill("black")
         pygame.display.flip()
+        dt = clock.tick(60) / 1000
+        print(f"dt: {dt}")
 
 if __name__ == "__main__":
     main()
