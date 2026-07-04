@@ -45,9 +45,15 @@ def main():
         updatable.update(dt)
 
         for asteroid in asteroids:
-            collision: bool = player.collides_with(asteroid)
-            #print(f"collision: {collision}")
-            if collision:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    shot.kill() #.kill() is a built-in feature of Pygame sprites
+                    #asteroid.kill()
+                    asteroid.split()
+
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
