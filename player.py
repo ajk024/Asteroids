@@ -3,8 +3,8 @@ from circleshape import CircleShape
 from constants import *
 
 class Player(CircleShape):
-    def __init__(self, x_coord: float, y_coord: float):
-        super().__init__(x_coord, y_coord, PLAYER_RADIUS)
+    def __init__(self, x: float, y: float):
+        super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
 
     def triangle(self) -> list[pygame.Vector2]:
@@ -26,10 +26,6 @@ class Player(CircleShape):
         rotated_vector = unit_vector.rotate(self.rotation)
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
         self.position += rotated_with_speed_vector
-
-
-
-
 
     def update(self, dt: float) -> None:
         keys = pygame.key.get_pressed()
